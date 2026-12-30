@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101924"><title>Device Relay — Send across devices</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/jsQR.js"></script><script defer src="/static/app.js"></script></head>
+<body><main>
+<header><div class="brand"><div class="logo">↔</div><div>Device Relay<small>Instant cross-device sharing</small></div></div><div id="status" class="status">Ready to connect</div></header>
+<section id="lobby" class="hero">
+<div class="intro"><p class="eyebrow">YOUR DEVICES, CONNECTED</p><h1>Send it.<br>Get it anywhere.</h1><p>Share text, links and files between up to 10 devices, over the internet. No account or app required.</p><div class="features"><span>✓ Instant transfer</span><span>✓ Works across networks</span><span>✓ Temporary rooms</span></div></div>
+<div class="panel setup"><h2>Get connected</h2><label for="name">Your device name</label><input id="name" maxlength="28" placeholder="My phone"><button id="create" class="primary">Create a new room <span>→</span></button><div class="separator">or join a room</div><label for="code">Room code</label><div class="join"><input id="code" maxlength="8" placeholder="ABCDEFGH" autocapitalize="characters" autocomplete="off"><button id="join">Join</button></div><button id="scan" class="secondary">▣ Scan QR code</button><div id="camera" hidden><video id="video" playsinline muted></video><button id="stopScan">Close camera</button></div><p class="note">Pair with devices you trust. Keep this page open while transferring.</p></div>
+</section>
+<section id="workspace" hidden>
+<div class="panel room"><div><p class="eyebrow">ROOM CODE</p><div id="roomCode"></div><p id="count" class="muted"></p><div class="actions"><button id="copyCode">Copy code</button><button id="copyLink">Copy invite link</button><button id="leave" class="danger">Leave</button></div></div><div><img id="qr" alt="Scan to join room"><p class="note">Scan with a camera</p></div></div>
+<div class="workspace-grid"><div class="panel peers"><h2>Devices <span id="peerCount" class="muted"></span></h2><p class="muted">Choose a recipient.</p><div id="devices"></div></div>
+<div class="panel compose"><h2>Send something</h2><p id="target" class="muted">Select a device first.</p><textarea id="message" maxlength="30000" placeholder="Type or paste text, a link, or a code snippet…"></textarea><div class="actions"><button id="send" class="primary" disabled>Send message →</button><button id="paste">Paste</button></div><div id="drop" class="drop"><strong>Drop files here</strong><span>or select photos, documents, videos and more</span><input id="files" type="file" multiple hidden><button id="pick" disabled>Choose files</button><small>Up to 50 MB per file</small></div></div></div>
+<div class="panel history"><div class="heading"><h2>Transfers</h2><button id="clear" class="secondary">Clear finished</button></div><div id="entries"><p id="empty" class="muted">Your sent and received items will appear here.</p></div></div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div><footer>Transfers travel through the server using your internet connection. Room contents are not saved to disk. Leave the room when finished.</footer>
+</main></body></html>
